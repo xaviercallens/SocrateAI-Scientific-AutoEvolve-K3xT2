@@ -32,15 +32,27 @@ M24_SIGNATURE = -16     # σ(K3) = 3 - 19 = -16
 # A_3 = 1540 = 770 + 770̄
 # A_4 = 4554 = 2277 + 2277̄
 # A_5 = 11592 = 5796 + 5796̄
+# A_6 = 27830 = 2 x 13915, A_7 = 61686 = 2 x 30843, A_8 = 131100 = 2 x 65550, ...
+# A_n = 2 c(n) with H(tau) = 2 q^{-1/8} (-1 + sum c(n) q^n) the weight-1/2 mock modular form of EOT.
+# A_1..A_14 below are exact: computed from H = (-2 E_2(tau) + 48 F_2^{(2)}(tau)) / eta(tau)^3
+# (Cheng 2010; Gaberdiel-Hohenegger-Volpato 2010) in integer arithmetic, and they agree with
+# DualScaleSimulator lean_foundation/DualScaleFoundation/Moonshine.lean (eot_values).
+# Correction 2026-12-29: A_6..A_8 were 26880, 57960, 117760, which are not the EOT coefficients.
 M24_COEFFICIENTS: Dict[int, int] = {
     1: 90,
     2: 462,
     3: 1540,
     4: 4554,
     5: 11592,
-    6: 26880,
-    7: 57960,
-    8: 117760,
+    6: 27830,
+    7: 61686,
+    8: 131100,
+    9: 265650,
+    10: 521136,
+    11: 988770,
+    12: 1830248,
+    13: 3303630,
+    14: 5844762,
 }
 
 
@@ -48,7 +60,8 @@ def mathieu_m24_coefficient(n: int) -> int:
     """Return the n-th Fourier coefficient A_n of the M₂₄ mock modular form."""
     if n in M24_COEFFICIENTS:
         return M24_COEFFICIENTS[n]
-    # Rademacher asymptotic formula proxy for higher n:
+    # Beyond the exact table: an asymptotic PROXY, not an exact value. Its normalisation has not been
+    # checked against the Rademacher series of H; do not use it where exact multiplicities matter.
     # A_n ~ (2 / sqrt(8n - 1)) * exp(pi * sqrt(8n - 1))
     arg = 8 * n - 1
     if arg > 0:
