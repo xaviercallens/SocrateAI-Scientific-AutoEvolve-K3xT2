@@ -40,6 +40,9 @@ class TestM24MathieuMoonshineEFT(unittest.TestCase):
         self.assertEqual(mathieu_m24_coefficient(3), 1540)  # 770 + 770̄
         self.assertEqual(mathieu_m24_coefficient(4), 4554)  # 2277 + 2277̄
         self.assertEqual(mathieu_m24_coefficient(5), 11592)
+        self.assertEqual(mathieu_m24_coefficient(6), 27830)   # 2 x 13915
+        self.assertEqual(mathieu_m24_coefficient(7), 61686)   # 2 x 30843
+        self.assertEqual(mathieu_m24_coefficient(8), 131100)  # 2 x 65550
 
     def test_m24_rigidity_ratio(self):
         """Verify the exact bispectrum ratio R_NL = A_2 / (4 A_1) = 77 / 60."""
