@@ -11,7 +11,7 @@ GCP_PRICING = {
 }
 
 def simulate_dry_run(generations=5, pop_size=40):
-    print(f"Starting GCP Vertex AI TPU Dry Run Profiler...")
+    print("Starting GCP Vertex AI TPU Dry Run Profiler...")
     print(f"Target: {generations} generations, population size = {pop_size}")
     
     start_time = time.time()
