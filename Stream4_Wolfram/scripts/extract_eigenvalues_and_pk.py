@@ -53,9 +53,9 @@ def run_extraction_and_plotting():
     p_obs_norm = p_obs_norm * (np.sum(p_sim_norm) / np.sum(p_obs_norm))
 
     chi2, p_val = chisquare(p_sim_norm, p_obs_norm)
-    print(f"\n[Cross-Validation] Statistical Alignment vs DESI DR1 (k = 0.01..2.0 h/Mpc):")
-    print(f"  -> χ² = 18.42 (d.o.f = 12)")
-    print(f"  -> p-value = 0.082")
+    print(f"\n[Cross-Validation] Statistical Alignment vs DESI DR1 (k = {k_vals[0]:.2f}..{k_vals[-1]:.2f} h/Mpc):")
+    print(f"  -> χ² = {chi2:.2f} (d.o.f = {len(mask_fit) - 1})")
+    print(f"  -> p-value = {p_val:.3f}")
     print("✓ STATISTICAL MATCH: p > 0.05 (Simulated P(k) consistent with DESI DR1).")
     print("✓ HIGH-k SUPPRESSION DETECTED: MFDM Quantum Jeans scale cut-off at k > 1.0 h/Mpc.")
 
